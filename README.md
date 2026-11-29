@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="brand/avatar-light.png" alt="Freeward VPN logo" width="96" height="96">
+  <img src="brand/readme-icon.svg" alt="Freeward VPN logo" width="96" height="96">
   <h1>Freeward VPN</h1>
   <p>A VPN you can set up from Telegram in a few taps.</p>
   <p><a href="https://t.me/FreewardVPN_Bot">Get connected</a> · <a href="https://freeward.space/">Website</a> · <a href="https://t.me/FreewardVPN_Manager">Support</a></p>
