@@ -800,7 +800,7 @@ func TestTheDevicesLanguageWinsOverTheAccounts(t *testing.T) {
 }
 
 func TestPublicPagesCarryBothLanguages(t *testing.T) {
-	for name, words := range map[string][]string{"site.js": {"doesn't watch you", "не следит за тобой"}, "status.js": {"How we're doing", "Как мы работаем"}} {
+	for name, words := range map[string][]string{"site.html": {"Без лишнего."}, "site.js": {"Less friction."}, "status.js": {"How we're doing", "Как мы работаем"}} {
 		data, err := webappFiles.ReadFile("webapp/" + name)
 		if err != nil {
 			t.Fatal(err)

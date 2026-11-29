@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'internal/bot/webapp'
 DEST = ROOT / '.work/public-site'
 FILES = (
-    'site.html', 'site.js', 'loader.js', 'language.js', 'style.css',
+    'site.html', 'site.js', 'loader.js', 'language.js', 'style.css', 'site.css',
+    'onest.woff2', 'onest-ofl.txt',
     'logo.svg', 'favicon.svg', 'terms.html', 'privacy.html',
     'tariffs.html', 'requisites.html',
 )

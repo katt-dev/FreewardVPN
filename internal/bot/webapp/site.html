@@ -1,48 +1,86 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <script src="language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef0f2">
+  <meta name="description" content="Freeward VPN — три дня бесплатно, безлимитный трафик и автоматический выбор быстрого маршрута.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Freeward VPN</title>
-  <meta name="description" content="Приватность. Стабильность. Честность. 3 дня бесплатно, трафик без лимита.">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .top{position:relative}
-    .lang{position:absolute;right:0;top:50%;transform:translateY(-50%);background:transparent;
-      border:1px solid currentColor;color:inherit;font:600 13px/1 inherit;letter-spacing:.02em;
-      opacity:.45;padding:5px 11px;border-radius:9px;cursor:pointer;transition:opacity .15s}
-    .lang:hover{opacity:.85}
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="language.js"></script>
+  <script src="site.js" defer></script>
 </head>
-<body class="site">
-  <main>
-    <div class="hero">
-      <div class="orb"><canvas id="orb" aria-hidden="true"></canvas><i class="mark"></i></div>
-      <h1 data-t="hook"></h1>
-      <p class="muted" data-t="tagline"></p>
-    </div>
-    <div class="stack">
-      <a id="start" class="button primary" href="https://t.me/FreewardVPN_Bot" data-t="start"></a>
-      <a class="button ghost" href="https://t.me/FreewardVPN_Manager" data-t="support"></a>
-    </div>
-    <div class="tiles">
-      <div class="tile"><span data-t="t1"></span><small data-t="t1s"></small></div>
-      <div class="tile"><span data-t="t2"></span><small data-t="t2s"></small></div>
-      <div class="tile"><span data-t="t3"></span><small data-t="t3s"></small></div>
-      <div class="tile"><span data-t="t4"></span><small data-t="t4s"></small></div>
-    </div>
-    <h2 data-t="how"></h2>
-    <ol class="steps">
-      <li><b>1</b><span data-t="s1"></span></li>
-      <li><b>2</b><span data-t="s2"></span></li>
-      <li><b>3</b><span data-t="s3"></span></li>
-    </ol>
-    <p class="muted small center"><a href="tariffs.html" data-t="tariffs"></a> · <a href="status.html" data-t="status"></a> · <a href="terms.html" data-t="terms"></a> · <a href="privacy.html" data-t="privacy"></a> · <a href="requisites.html" data-t="requisites"></a></p>
+<body class="landing">
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top"><img src="logo.svg" width="24" height="30" alt="">Freeward VPN</a>
+    <nav class="site-nav" aria-label="Freeward VPN">
+      <a href="#how" data-t="howNav">Подключение</a>
+      <a href="tariffs.html" data-t="plans">Тарифы</a>
+      <a href="status.html" data-t="status" data-site-lang>Статус</a>
+    </nav>
+    <button class="pill quiet lang" type="button" id="lang" aria-label="Switch to English">EN</button>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1><span data-t="headline">Интернет.</span><span class="hero-secondary" data-t="headlineAlt">Без лишнего.</span></h1>
+        <p class="intro" data-t="intro">Freeward VPN выбирает быстрый маршрут. Сайты и сервисы России открываются, пока VPN включён.</p>
+        <div class="actions">
+          <a class="pill primary" href="https://t.me/FreewardVPN_Bot?start=src_site" data-t="try">Попробовать бесплатно</a>
+          <a class="pill secondary" href="#how" data-t="how">Как подключиться</a>
+        </div>
+      </div>
+
+      <div class="route-card">
+        <div class="route-info">
+          <span class="route-label" data-t="auto">Автовыбор</span>
+          <span class="route-caption" data-t="autoHint">Выбирает доступный маршрут с минимальной задержкой</span>
+        </div>
+        <div class="mascot-stage" aria-hidden="true">
+          <div class="substance"></div>
+        </div>
+        <div class="route-diagram" aria-hidden="true">
+          <span class="route-node" data-t="device">Устройство</span>
+          <i class="route-track"><i></i></i>
+          <span class="route-node route-center">VPN</span>
+          <i class="route-track"><i></i></i>
+          <span class="route-node" data-t="server">Сервер</span>
+        </div>
+        <p class="route-note" data-t="routeNote">Два входа на каждую страну</p>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Freeward VPN">
+      <div><strong>59 ₽</strong><span data-t="price">за месяц базового тарифа</span></div>
+      <div><strong data-t="trial">3 дня</strong><span data-t="free">бесплатно, без карты</span></div>
+      <div><strong data-t="unlimited">Без лимита</strong><span data-t="traffic">трафик на всех тарифах</span></div>
+    </section>
+
+    <section class="setup" id="how">
+      <div class="setup-heading">
+        <h2 data-t="how">Как подключиться</h2>
+        <p data-t="howText">Бот выдаст подписку и подскажет, что нажать на вашем устройстве.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-icon" aria-hidden="true">↗</span><strong data-t="step1">Откройте Telegram</strong><span data-t="step1Body">Запустите бота Freeward VPN.</span></li>
+        <li><span class="step-icon" aria-hidden="true">＋</span><strong data-t="step2">Добавьте устройство</strong><span data-t="step2Body">Нажмите «Подключиться» и выберите платформу.</span></li>
+        <li><span class="step-icon" aria-hidden="true">⏻</span><strong data-t="step3">Включите VPN</strong><span data-t="step3Body">Откройте выданную подписку в Happ.</span></li>
+      </ol>
+    </section>
   </main>
-  <div id="splash" hidden><canvas></canvas></div>
-  <script src="loader.js"></script>
-  <script src="site.js"></script>
+
+  <footer class="site-footer wrap">
+    <a class="wordmark footer-brand" href="#top"><img src="logo.svg" width="18" height="23" alt="">Freeward VPN</a>
+    <nav aria-label="Freeward VPN">
+      <a href="https://t.me/FreewardVPN_Manager" data-t="support">Поддержка</a>
+      <a href="https://t.me/FreewardVPN" data-t="news">Новости</a>
+      <a href="https://github.com/katt-dev/FreewardVPN">GitHub</a>
+      <a href="terms.html" data-t="terms">Оферта</a>
+      <a href="privacy.html" data-t="privacy">Конфиденциальность</a>
+      <a href="requisites.html" data-t="details">Реквизиты</a>
+    </nav>
+  </footer>
 </body>
 </html>
