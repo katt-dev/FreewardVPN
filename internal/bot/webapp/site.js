@@ -10,7 +10,7 @@ const english = {
   step1: 'Open Telegram', step1Body: 'Start the Freeward VPN bot.',
   step2: 'Add a device', step2Body: 'Tap Connect and choose your platform.',
   step3: 'Turn on VPN', step3Body: 'Open your subscription in Happ and connect.',
-  support: 'Support', news: 'News', terms: 'Terms', privacy: 'Privacy', details: 'Legal details',
+  support: 'Support', news: 'News', terms: 'Terms', privacy: 'Privacy',
 };
 const labels = [...document.querySelectorAll('[data-t]')];
 const russian = Object.fromEntries(labels.map(label => [label.dataset.t, label.textContent]));
