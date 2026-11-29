@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script src="language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Freeward VPN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+  <main>
+    <header class="top"><i class="cross"></i><strong>Freeward VPN</strong></header>
+    <h1 data-t="title"></h1>
+    <p class="muted" data-t="intro"></p>
+    <div class="numbers single">
+      <div><b id="uptime">…</b><span data-t="uptime"></span></div>
+    </div>
+    <h2 data-t="servers"></h2>
+    <div id="servers" class="list"></div>
+    <h2 data-t="outages"></h2>
+    <div id="incidents" class="list"></div>
+    <p class="muted small center"><a href="site.html" data-t="home"></a></p>
+  </main>
+  <script src="status.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[Unit]
+Description=Freeward guard: flood limits and closed panel ports
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/freeward-guard.nft
+ExecStop=/usr/sbin/nft delete table inet freeward_guard
+
+[Install]
+WantedBy=multi-user.target

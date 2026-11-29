@@ -1,0 +1,35 @@
+# Builds
+*.exe
+freeward-bot
+/internal/bot/freeward
+
+# Secrets and people's data never enter the repository
+.env
+*.env
+!deploy/*.env.example
+freeward-data/
+users.txt
+servers.json
+orders.json
+payments.json
+gifts.json
+link-template.txt
+link-tempelate.txt
+*.pem
+*.key
+
+# Relay backup holds private keys
+relay-backup.json
+
+deploy/exit-backup.json
+
+# Local video rendering dependencies, models and generated media
+/.work/
+__pycache__/
+/marketing/launch/output/
+/marketing/launch/assets/*.wav
+/marketing/launch/assets/*.mp3
+/marketing/launch/v3/*.mp4
+/marketing/launch/v3/*.png
+/marketing/launch/v3/*.jpg
+/marketing/launch/v3/debug.svg

@@ -1,0 +1,19 @@
+[Unit]
+Description=Freeward bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/freeward/freeward-bot
+EnvironmentFile=/etc/freeward.env
+Restart=always
+RestartSec=5
+User=freeward
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/freeward-data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,207 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Freeward VPN</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="splash" class="splash">
+    <canvas aria-hidden="true"></canvas>
+    <i class="mark"></i>
+  </div>
+  <script src="loader.js"></script>
+
+  <main id="main">
+    <section id="screen-home" hidden>
+      <header class="top">
+        <i class="cross"></i>
+        <strong>Freeward VPN</strong>
+        <span id="pill" class="pill"></span>
+      </header>
+      <div class="hero">
+        <div class="orb" role="presentation">
+          <canvas id="orb" aria-hidden="true"></canvas>
+          <i class="mark"></i>
+        </div>
+        <h1 id="hero-title"></h1>
+        <p id="hero-text" class="muted"></p>
+        <div id="hero-bar" class="bar" hidden><i></i></div>
+      </div>
+      <div id="hero-actions" class="stack"></div>
+
+      <div id="guide" class="panel" hidden>
+        <h2 data-t="guide_title"></h2>
+        <ol class="steps">
+          <li><b>1</b><span data-t="guide_1"></span><button id="guide-download" class="ghost small" data-t="download"></button></li>
+          <li><b>2</b><span data-t="guide_2"></span><button id="guide-add" class="ghost small" data-t="add"></button></li>
+          <li><b>3</b><span data-t="guide_3"></span></li>
+        </ol>
+      </div>
+
+      <div class="tiles">
+        <button id="tile-devices" class="tile"></button>
+        <button id="tile-friends" class="tile"></button>
+        <button id="tile-doctor" class="tile"></button>
+        <button id="tile-support" class="tile"></button>
+      </div>
+    </section>
+
+    <section id="screen-devices" hidden>
+      <h1 data-t="devices_title"></h1>
+      <p class="muted" data-t="devices_hint"></p>
+      <div id="device-list" class="list"></div>
+      <button id="device-add" class="primary" data-t="device_add"></button>
+    </section>
+
+    <section id="screen-plans" hidden>
+      <h1 id="plans-title"></h1>
+      <p id="plans-left" class="muted" hidden></p>
+      <p class="muted" data-t="plans_hint"></p>
+      <h2 data-t="term_title"></h2>
+      <div id="choose-duration" class="list"></div>
+      <h2 data-t="users_title"></h2>
+      <p class="muted small" data-t="users_hint"></p>
+      <div id="choose-users" class="chips"></div>
+      <h2 data-t="servers_title"></h2>
+      <p class="muted small" data-t="servers_hint"></p>
+      <div id="choose-servers" class="chips"></div>
+      <label class="switch">
+        <input id="gift" type="checkbox">
+        <span data-t="gift_toggle"></span>
+      </label>
+      <div id="gift-box" hidden>
+        <input id="gift-to" maxlength="33" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username">
+        <p class="muted small" data-t="gift_to_hint"></p>
+      </div>
+      <div class="checkout">
+        <div class="sum">
+          <span id="sum-note" class="muted small"></span>
+          <strong id="price"></strong>
+        </div>
+        <button id="buy" class="primary"></button>
+        <button id="buy-sbp" class="primary" hidden></button>
+        <button id="buy-card" class="ghost" hidden></button>
+        <button id="buy-platega" class="ghost" hidden></button>
+        <button id="buy-crypto" class="ghost" hidden></button>
+        <p id="rub-soon" class="muted small" data-t="rub_soon" hidden></p>
+      </div>
+    </section>
+
+    <section id="screen-more" hidden>
+      <h1 data-t="more_title"></h1>
+      <div id="more-list" class="list"></div>
+      <h2 data-t="group_settings"></h2>
+      <div class="group settings">
+        <p class="label" data-t="theme_title"></p>
+        <div class="langs thirds" role="group">
+        <button id="theme-auto" data-t="theme_auto"></button>
+        <button id="theme-dark" data-t="theme_dark"></button>
+        <button id="theme-light" data-t="theme_light"></button>
+        </div>
+        <p class="label" data-t="lang_title"></p>
+        <div class="langs" role="group">
+          <button id="lang-ru">Русский</button>
+          <button id="lang-en">English</button>
+        </div>
+      </div>
+      <div id="more-about"></div>
+      <p class="muted small center" data-t="tagline"></p>
+    </section>
+
+    <section id="screen-friends" hidden>
+      <h1 data-t="friends_title"></h1>
+      <p id="friends-text" class="muted"></p>
+      <div class="numbers">
+        <div><b id="stat-friends"></b><span data-t="stat_friends"></span></div>
+        <div><b id="stat-earned"></b><span data-t="stat_earned"></span></div>
+        <div><b id="stat-balance"></b><span data-t="stat_balance"></span></div>
+      </div>
+      <div class="panel"><p id="friends-levels"></p></div>
+      <button id="share" class="primary" data-t="share"></button>
+      <button id="copy-ref" class="ghost" data-t="copy_link"></button>
+    </section>
+
+    <section id="screen-protect" hidden>
+      <h1 data-t="protect_title"></h1>
+      <div class="panel verdict">
+        <i id="protect-mark"></i>
+        <h2 id="protect-head"></h2>
+        <p id="protect-text" class="muted"></p>
+      </div>
+      <div id="protect-advice" class="panel" hidden><p id="doctor-text" class="pre"></p></div>
+      <button id="doctor-fix" class="primary" hidden></button>
+      <button id="protect-again" class="ghost" data-t="protect_again"></button>
+      <h2 data-t="servers_screen"></h2>
+      <div id="server-list" class="list"></div>
+      <button id="status-page" class="ghost" data-t="status_page"></button>
+      <button id="doctor-support" class="ghost" data-t="support"></button>
+    </section>
+
+    <section id="screen-tv" hidden>
+      <h1 data-t="tv_title"></h1>
+      <p class="muted" data-t="tv_hint"></p>
+      <ol class="steps page">
+        <li><b>1</b><span data-t="tv_1"></span></li>
+        <li><b>2</b><span data-t="tv_2"></span></li>
+        <li><b>3</b><span data-t="tv_3"></span></li>
+      </ol>
+      <input id="tv-code" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="12345">
+      <button id="tv-send" class="primary" data-t="tv_send"></button>
+    </section>
+
+    <section id="screen-give" hidden>
+      <h1 data-t="give_title"></h1>
+      <p id="give-text" class="muted"></p>
+      <h2 data-t="give_who"></h2>
+      <input id="give-to" maxlength="33" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username">
+      <h2 data-t="give_how"></h2>
+      <input id="give-days" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1">
+      <button id="give-send" class="primary" data-t="give_send"></button>
+    </section>
+
+    <section id="screen-vote" hidden>
+      <h1 data-t="vote_title"></h1>
+      <p class="muted" data-t="vote_hint"></p>
+      <div id="vote-list" class="list"></div>
+    </section>
+
+    <section id="screen-closed" hidden>
+      <div class="hero">
+        <div class="orb" role="presentation"><i class="mark"></i></div>
+        <h1 id="closed-title"></h1>
+        <p id="closed-text" class="muted"></p>
+      </div>
+      <button id="closed-go" class="primary"></button>
+    </section>
+
+    <section id="screen-why" hidden>
+      <h1 data-t="why_title"></h1>
+      <div class="panel"><p class="pre" data-t="why_text"></p></div>
+    </section>
+  </main>
+
+  <nav id="tabs" class="tabs" hidden></nav>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <h2 id="sheet-name"></h2>
+      <p id="sheet-state" class="muted"></p>
+      <div id="sheet-rename" class="rename" hidden>
+        <input id="sheet-input" maxlength="24" autocomplete="off">
+        <button id="sheet-save" class="primary" data-t="save"></button>
+      </div>
+      <div id="sheet-actions" class="stack"></div>
+      <button id="sheet-close" class="ghost" data-t="close"></button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon: white logo on nothing, as Android requires. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="1100" android:viewportHeight="1100">
+    <group android:scaleX="0.98" android:scaleY="0.98" android:translateX="158" android:translateY="49">
+        <group android:name="left">
+            <clip-path android:pathData="M0 0H380.5V1022H0Z"/>
+            <path android:fillColor="#FFFFFF" android:pathData="M266.5 100A100 100 0 0 1 366.5 0H433.5A100 100 0 0 1 533.5 100V141A88 88 0 0 0 621.5 229H712A88 88 0 0 1 800 317V394A88 88 0 0 1 712 482H621.5A88 88 0 0 0 533.5 570V922A100 100 0 0 1 433.5 1022H366.5A100 100 0 0 1 266.5 922V570A88 88 0 0 0 178.5 482H88A88 88 0 0 1 0 394V317A88 88 0 0 1 88 229H178.5A88 88 0 0 0 266.5 141Z"/>
+        </group>
+        <group android:name="right">
+            <clip-path android:pathData="M419.5 0H800V1022H419.5Z"/>
+            <path android:fillColor="#FFFFFF" android:pathData="M266.5 100A100 100 0 0 1 366.5 0H433.5A100 100 0 0 1 533.5 100V141A88 88 0 0 0 621.5 229H712A88 88 0 0 1 800 317V394A88 88 0 0 1 712 482H621.5A88 88 0 0 0 533.5 570V922A100 100 0 0 1 433.5 1022H366.5A100 100 0 0 1 266.5 922V570A88 88 0 0 0 178.5 482H88A88 88 0 0 1 0 394V317A88 88 0 0 1 88 229H178.5A88 88 0 0 0 266.5 141Z"/>
+        </group>
+    </group>
+</vector>

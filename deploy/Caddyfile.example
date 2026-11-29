@@ -1,0 +1,5 @@
+# /etc/caddy/Caddyfile on the server that runs the bot.
+# Port 2053 because 443 and 8443 belong to the VPN.
+sub.example.com:2053 {
+	reverse_proxy 127.0.0.1:8080
+}

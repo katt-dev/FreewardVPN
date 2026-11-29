@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script src="language.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Freeward VPN</title>
+  <meta name="description" content="Приватность. Стабильность. Честность. 3 дня бесплатно, трафик без лимита.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .top{position:relative}
+    .lang{position:absolute;right:0;top:50%;transform:translateY(-50%);background:transparent;
+      border:1px solid currentColor;color:inherit;font:600 13px/1 inherit;letter-spacing:.02em;
+      opacity:.45;padding:5px 11px;border-radius:9px;cursor:pointer;transition:opacity .15s}
+    .lang:hover{opacity:.85}
+  </style>
+</head>
+<body class="site">
+  <main>
+    <div class="hero">
+      <div class="orb"><canvas id="orb" aria-hidden="true"></canvas><i class="mark"></i></div>
+      <h1 data-t="hook"></h1>
+      <p class="muted" data-t="tagline"></p>
+    </div>
+    <div class="stack">
+      <a id="start" class="button primary" href="https://t.me/FreewardVPN_Bot" data-t="start"></a>
+      <a class="button ghost" href="https://t.me/FreewardVPN_Manager" data-t="support"></a>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span data-t="t1"></span><small data-t="t1s"></small></div>
+      <div class="tile"><span data-t="t2"></span><small data-t="t2s"></small></div>
+      <div class="tile"><span data-t="t3"></span><small data-t="t3s"></small></div>
+      <div class="tile"><span data-t="t4"></span><small data-t="t4s"></small></div>
+    </div>
+    <h2 data-t="how"></h2>
+    <ol class="steps">
+      <li><b>1</b><span data-t="s1"></span></li>
+      <li><b>2</b><span data-t="s2"></span></li>
+      <li><b>3</b><span data-t="s3"></span></li>
+    </ol>
+    <p class="muted small center"><a href="tariffs.html" data-t="tariffs"></a> · <a href="status.html" data-t="status"></a> · <a href="terms.html" data-t="terms"></a> · <a href="privacy.html" data-t="privacy"></a> · <a href="requisites.html" data-t="requisites"></a></p>
+  </main>
+  <div id="splash" hidden><canvas></canvas></div>
+  <script src="loader.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

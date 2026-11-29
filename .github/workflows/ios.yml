@@ -1,0 +1,74 @@
+# Builds the iPhone app on GitHub's macOS machine, so no Mac of our own is
+# needed. The result is an unsigned Freeward.ipa: AltStore or SideStore signs
+# it on the phone. Run it from the Actions tab ("Run workflow").
+name: ios
+on:
+  workflow_dispatch:
+  push:
+    tags: ['app-v*']
+
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # Plugins use the newest iOS SDK, which the default Xcode may lack.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - run: xcodebuild -version
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: app/ios/core/go.mod
+          cache-dependency-path: app/ios/core/go.sum
+
+      - name: Xray core for iOS
+        working-directory: app/ios/core
+        run: |
+          go install golang.org/x/mobile/cmd/gomobile@v0.0.0-20261011034528-197770444867
+          go install golang.org/x/mobile/cmd/gobind@v0.0.0-20261011034528-197770444867
+          gomobile init
+          gomobile bind -target=ios -iosversion=15.0 -ldflags="-s -w" -trimpath -o ../WardCore.xcframework .
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+
+      - name: Add the VPN extension to the project
+        working-directory: app
+        run: |
+          flutter pub get
+          # The Android VPN plugin has only an empty iOS stub, and only for
+          # CocoaPods. The iPhone uses our own core, so the stub is dropped.
+          plugin=$(ls -d "$PUB_CACHE"/hosted/pub.dev/flutter_v2ray_client-*/ | head -1)
+          perl -0pi -e 's/\n      ios:\n        pluginClass: FlutterV2rayPlugin//' "$plugin/pubspec.yaml"
+          ! grep -q '^      ios:' "$plugin/pubspec.yaml"
+          flutter pub get
+          ! grep -q flutter_v2ray ios/Runner/GeneratedPluginRegistrant.m
+          ruby ios/scripts/add_tunnel.rb
+          xcodebuild -project ios/Runner.xcodeproj -target PacketTunnel -configuration Release -showBuildSettings | grep -E ' (FULL_PRODUCT_NAME|PRODUCT_BUNDLE_IDENTIFIER) '
+
+      - name: Build
+        working-directory: app
+        run: flutter build ios --release --no-codesign
+
+      - name: Pack the IPA
+        working-directory: app
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          ls Payload/Runner.app/PlugIns
+          test -d Payload/Runner.app/PlugIns/PacketTunnel.appex
+          test -d Payload/Runner.app/PlugIns/LiveActivity.appex
+          zip -qry Freeward.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Freeward-ipa
+          path: app/Freeward.ipa
+          retention-days: 30

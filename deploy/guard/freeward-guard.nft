@@ -1,0 +1,48 @@
+# Freeward guard for the Amsterdam server (bot, site and exit).
+# Loaded by freeward-guard.service; safe to load again, it replaces itself.
+#
+# What it does, and what it leaves alone:
+#   - VPN ports (443, 8443) have no limit at all. Hundreds of people behind
+#     one mobile operator address must never be cut off.
+#   - The 3x-ui panel and its subscription port answer only our own servers.
+#     To open the panel in a browser, turn the VPN on first: the request then
+#     comes from one of these servers.
+#   - The bot and site (80, 2053) take up to 30 new connections a second from
+#     one address, 120 at once in a burst. A person never comes close; a flood
+#     from one address stops here. The bot also limits API calls itself.
+#   - SSH takes 10 new connections a minute from one address; fail2ban does
+#     the rest.
+
+table inet freeward_guard
+delete table inet freeward_guard
+
+table inet freeward_guard {
+	set our_servers {
+		type ipv4_addr
+		elements = { 5.39.220.45, 185.149.147.174, 195.26.230.180, 83.141.90.138 }
+	}
+
+	set web4 { type ipv4_addr; flags dynamic; timeout 1m; size 65536; }
+	set web6 { type ipv6_addr; flags dynamic; timeout 1m; size 65536; }
+	set ssh4 { type ipv4_addr; flags dynamic; timeout 5m; size 65536; }
+	set ssh6 { type ipv6_addr; flags dynamic; timeout 5m; size 65536; }
+
+	chain input {
+		type filter hook input priority -10; policy accept;
+
+		ct state established,related accept
+		iif "lo" accept
+		ct state invalid drop
+
+		tcp dport { 44385, 2096 } ip saddr @our_servers accept
+		tcp dport { 44385, 2096 } drop
+
+		# With the VPN on, everyone on a server reaches the bot from its address.
+		tcp dport { 80, 2053 } ip saddr @our_servers accept
+		tcp dport { 80, 2053 } ct state new add @web4 { ip saddr limit rate over 30/second burst 120 packets } drop
+		tcp dport { 80, 2053 } ct state new add @web6 { ip6 saddr limit rate over 30/second burst 120 packets } drop
+
+		tcp dport 22 ct state new add @ssh4 { ip saddr limit rate over 10/minute burst 20 packets } drop
+		tcp dport 22 ct state new add @ssh6 { ip6 saddr limit rate over 10/minute burst 20 packets } drop
+	}
+}

@@ -1,0 +1,51 @@
+# Builds the Windows app on GitHub's Windows machine (a local build needs
+# Windows Developer Mode for plugin links). The result is a zip with the
+# program, the Xray core next to it, and nothing to install.
+name: windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ['app-v*']
+
+jobs:
+  zip:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+
+      - name: Xray core
+        shell: bash
+        working-directory: app
+        run: bash windows/get_xray.sh
+
+      - name: Test the core and the local proxy
+        working-directory: app
+        run: flutter test test/windows_tunnel_test.dart
+
+      - name: Build
+        working-directory: app
+        run: flutter build windows --release
+
+      - name: Pack
+        shell: pwsh
+        working-directory: app
+        run: |
+          $out = "build/windows/x64/runner/Release"
+          if (-not (Test-Path "$out/xray/xray.exe")) { throw "the Xray core is missing from the build" }
+          Rename-Item "$out/freeward.exe" "Freeward VPN.exe"
+          New-Item -ItemType Directory -Force "pack" | Out-Null
+          Copy-Item -Recurse $out "pack/Freeward VPN"
+          Compress-Archive -Path "pack/Freeward VPN" -DestinationPath "Freeward-VPN-Windows.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Freeward-VPN-Windows
+          path: app/Freeward-VPN-Windows.zip
+          retention-days: 30
