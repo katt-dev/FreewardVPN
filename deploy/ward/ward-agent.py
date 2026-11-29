@@ -166,10 +166,13 @@ def exit_answers(outbound, relay=None):
                         if proc.poll() is not None:
                             return False
                         time.sleep(0.06)
-                response = subprocess.run(["curl", "-sI", "--max-time", "4", "--socks5-hostname", f"127.0.0.1:{port}",
-                                           "-o", "/dev/null", "-w", "%{http_code}",
-                                           "https://cp.cloudflare.com/generate_204"], capture_output=True, text=True, timeout=5)
-                return response.stdout == "204"
+                for _ in range(2):
+                    response = subprocess.run(["curl", "-sI", "--max-time", "4", "--socks5-hostname", f"127.0.0.1:{port}",
+                                               "-o", "/dev/null", "-w", "%{http_code}",
+                                               "https://cp.cloudflare.com/generate_204"], capture_output=True, text=True, timeout=5)
+                    if response.stdout != "204":
+                        return False
+                return True
             finally:
                 if proc.poll() is None:
                     proc.terminate()
@@ -194,16 +197,21 @@ def add_exit(base, users, request):
         "shortId": request["short_id"], "fingerprint": "firefox", "spiderX": "/",
     }}}
     existing = next((o for o in base["outbounds"] if o["tag"] == exit_tag), None)
-    relay = next((o for o in base["outbounds"] if o["tag"] == "n1" and o["protocol"] == "vless"), None)
+    requested_relay = request.get("relay_tag")
+    if requested_relay not in (None, "n1", "exit-8443", "exit-8444"):
+        raise ValueError("invalid reserve route")
+    relay_tag = requested_relay or (existing or {}).get("streamSettings", {}).get("sockopt", {}).get("dialerProxy") or "n1"
+    relay = next((o for o in base["outbounds"] if o["tag"] == relay_tag and o["protocol"] == "vless"), None)
     if existing is not None:
         identity = copy.deepcopy(existing)
         identity["streamSettings"].pop("sockopt", None)
         if identity != outbound or not any(i["tag"] == tag and i.get("port") == port for i in base["inbounds"]):
             raise ValueError("exit port already belongs to another route")
-        if exit_answers(existing, relay):
+        existing_relay = existing["streamSettings"].get("sockopt", {}).get("dialerProxy")
+        if (requested_relay is None or existing_relay == requested_relay) and exit_answers(existing, relay):
             print("ok")
             return
-    if not exit_answers(outbound):
+    if requested_relay is not None or not exit_answers(outbound):
         if relay is None:
             raise RuntimeError("exit unavailable and no reserve relay is configured")
         outbound["streamSettings"]["sockopt"] = {"dialerProxy": relay["tag"]}
